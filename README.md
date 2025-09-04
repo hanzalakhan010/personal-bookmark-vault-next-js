@@ -1,40 +1,109 @@
-<<<<<<< HEAD
-# personal-bookmark-vault-next-js
-=======
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+
+# Personal Bookmark Vault
+
+A minimal Next.js project to manage personal bookmarks. Built to explore **server-side rendering (SSR)**, **client/server component division**, and **JSON file persistence**.
+
+## Features
+
+* 📑 **Bookmarks List**:
+
+  * `/` page shows all saved bookmarks.
+  * Rendered using **server components** for fast SSR.
+
+* ➕ **Add Bookmarks**:
+
+  * `/add` page contains a **client-side form** with validation.
+  * Submits new bookmarks to the backend.
+
+* 💾 **Local JSON Database**:
+
+  * Bookmarks are stored in `bookmarks.json`.
+  * No external database required.
+
+* 🏷️ **Stretch Goal** (optional):
+
+  * Add **tags** to bookmarks.
+  * Filter bookmarks by tag.
+
+## Tech Stack
+
+* **Next.js (App Router)** – for SSR and component separation.
+* **React** – client-side form handling.
+* **Tailwind CSS** *(optional)* – for styling.
+* **File System API** – for reading/writing `bookmarks.json`.
+
+## Project Structure
+
+```
+personal-bookmark-vault/
+│── app/
+│   ├── page.tsx        # Homepage (server component) - list of bookmarks
+│   ├── add/page.tsx    # Add new bookmark (client component form)
+│── lib/
+│   └── bookmarks.ts    # Helper functions for reading/writing bookmarks.json
+│── public/
+│── bookmarks.json      # Local JSON database
+│── package.json
+│── README.md
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/yourusername/personal-bookmark-vault.git
+cd personal-bookmark-vault
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit: [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Example `bookmarks.json`
 
-To learn more about Next.js, take a look at the following resources:
+```json
+[
+  {
+    "id": 1,
+    "title": "Next.js Docs",
+    "url": "https://nextjs.org/docs",
+    "tags": ["nextjs", "docs"]
+  },
+  {
+    "id": 2,
+    "title": "MDN Web Docs",
+    "url": "https://developer.mozilla.org",
+    "tags": ["reference", "javascript"]
+  }
+]
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Future Enhancements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* Tag-based filtering UI.
+* Bookmark editing and deletion.
+* Authentication for private bookmarks.
+* Sync with cloud storage.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
->>>>>>> d82d0e4 (Initial commit from Create Next App)
+This project is intentionally lightweight but covers the **core concepts of modern full-stack Next.js**: SSR, client/server separation, and file-based persistence.
